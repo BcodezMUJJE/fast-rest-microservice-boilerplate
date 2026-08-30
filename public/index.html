@@ -15,8 +15,7 @@
       --bg-surface: #0E131F;
       --bg-card: rgba(16, 22, 36, 0.7);
       --bg-card-hover: rgba(24, 32, 52, 0.85);
-      --bg-glass: rgba(14, 19, 31, 0.75);
-      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-subtle: rgba(255, 255, 255, 0.08);
       --border-focus: rgba(37, 99, 235, 0.5);
       --border-cyan: rgba(6, 182, 212, 0.4);
       --primary: #2563EB;
@@ -100,12 +99,11 @@
     header {
       position: sticky;
       top: 0;
-      background: rgba(7, 9, 14, 0.8);
+      background: rgba(7, 9, 14, 0.85);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       border-bottom: 1px solid var(--border-subtle);
       z-index: 100;
-      transition: border-color 0.3s ease;
     }
 
     .nav-wrapper {
@@ -117,6 +115,7 @@
       justify-content: space-between;
     }
 
+    /* Brand Logo & Wordmark */
     .brand-group {
       display: flex;
       align-items: center;
@@ -124,9 +123,44 @@
       gap: 0.85rem;
     }
 
-    .brand-logo-img {
-      height: 36px;
-      width: auto;
+    .brand-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #0E131F;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .nav-menu {
@@ -160,7 +194,7 @@
       gap: 0.85rem;
     }
 
-    /* Unified Button Component */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -212,25 +246,26 @@
       transform: translateY(-1.5px);
     }
 
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-secondary);
-      border: 1px solid transparent;
-    }
-
-    .btn-ghost:hover {
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
     /* Hero Section */
     .hero-container {
       position: relative;
       max-width: 1240px;
       margin: 0 auto;
-      padding: 5rem 1.75rem 3.5rem;
+      padding: 4.5rem 1.75rem 3.5rem;
       text-align: center;
       z-index: 1;
+    }
+
+    .hero-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .hero-logo-badge svg {
+      filter: drop-shadow(0 10px 30px rgba(37, 99, 235, 0.4));
     }
 
     .announcement-pill {
@@ -244,7 +279,7 @@
       font-size: 0.8rem;
       font-weight: 500;
       color: #93C5FD;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
       transition: all 0.25s ease;
       text-decoration: none;
@@ -299,7 +334,7 @@
       margin-bottom: 3.5rem;
     }
 
-    /* Live Telemetry Health Bar */
+    /* Real-Time Telemetry Bar */
     .telemetry-strip {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -792,7 +827,6 @@
     .terminal-code .c-comment { color: var(--text-muted); }
     .terminal-code .c-prompt { color: var(--cyan); user-select: none; margin-right: 0.5rem; }
     .terminal-code .c-cmd { color: #FFFFFF; font-weight: 500; }
-    .terminal-code .c-flag { color: #93C5FD; }
 
     /* Footer */
     footer {
@@ -867,7 +901,7 @@
       opacity: 1;
     }
 
-    /* Responsive Queries */
+    /* Responsive */
     @media (max-width: 768px) {
       .nav-menu { display: none; }
       .telemetry-strip { flex-direction: column; align-items: flex-start; gap: 1rem; }
@@ -885,8 +919,29 @@
   <header>
     <div class="nav-wrapper">
       <a href="/" class="brand-group">
-        <img src="/brand/logo.svg" alt="Fast REST Microservice Boilerplate" class="brand-logo-img" />
+        <!-- Crisp Inlined Vector Logo Mark -->
+        <div class="brand-icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="28" height="28" fill="none">
+            <path d="M12 11L26 20L12 29" stroke="url(#nav-logo-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M20 11L29 20L20 29" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="12" cy="11" r="2.5" fill="#3B82F6" />
+            <circle cx="12" cy="29" r="2.5" fill="#06B6D4" />
+            <circle cx="28" cy="20" r="3" fill="#FFFFFF" />
+            <defs>
+              <linearGradient id="nav-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="brand-text-group">
+          <div class="brand-title">FAST <span>REST</span></div>
+          <div class="brand-subtitle">MICROSERVICE STARTER</div>
+        </div>
       </a>
+
       <ul class="nav-menu">
         <li class="nav-item">
           <a href="#playground">
@@ -913,6 +968,7 @@
           </a>
         </li>
       </ul>
+
       <div class="nav-actions">
         <a href="https://github.com/soundteam/fast-rest-microservice-boilerplate" target="_blank" rel="noopener" class="btn btn-secondary">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -920,7 +976,7 @@
         </a>
         <a href="/docs" class="btn btn-primary">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
-          API Reference
+          OpenAPI Reference
         </a>
       </div>
     </div>
@@ -929,11 +985,31 @@
   <!-- Hero -->
   <main>
     <section class="hero-container">
-      <a href="https://github.com/soundteam/fast-rest-microservice-boilerplate" target="_blank" class="announcement-pill">
-        <span class="pill-tag">v0.1.0</span>
-        <span>Production-ready TypeScript starter for scalable APIs</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </a>
+      <!-- High-Resolution Vector Brand Emblem in Hero -->
+      <div class="hero-logo-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="76" height="76" fill="none">
+          <rect x="2" y="2" width="76" height="76" rx="20" fill="#0E131F" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+          <path d="M24 22L54 40L24 58" stroke="url(#hero-logo-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M40 22L58 40L40 58" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="22" r="4.5" fill="#3B82F6" />
+          <circle cx="24" cy="58" r="4.5" fill="#06B6D4" />
+          <circle cx="56" cy="40" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+          <defs>
+            <linearGradient id="hero-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div>
+        <a href="https://github.com/soundteam/fast-rest-microservice-boilerplate" target="_blank" class="announcement-pill">
+          <span class="pill-tag">v0.1.0</span>
+          <span>Production-ready TypeScript starter for scalable REST APIs</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
 
       <h1 class="hero-title">
         High-Performance REST APIs <br />
@@ -1270,7 +1346,14 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="/brand/favicon.svg" alt="Fast REST" width="22" height="22" />
+        <!-- Footer inlined icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="22" height="22" fill="none">
+          <path d="M12 11L26 20L12 29" stroke="#3B82F6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 11L29 20L20 29" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="12" cy="11" r="2.5" fill="#3B82F6" />
+          <circle cx="12" cy="29" r="2.5" fill="#06B6D4" />
+          <circle cx="28" cy="20" r="3" fill="#FFFFFF" />
+        </svg>
         <span>Fast REST Microservice Boilerplate • Released under the <a href="https://opensource.org/licenses/MIT" target="_blank">MIT License</a></span>
       </div>
       <ul class="footer-links">
