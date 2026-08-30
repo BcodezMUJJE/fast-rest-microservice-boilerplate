@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast REST Microservice Boilerplate — Production-Ready TypeScript Backend</title>
+  <meta name="description" content="A production-ready TypeScript foundation for secure, scalable REST APIs and microservices." />
+  <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0B0F14;
+      --bg-card: #111827;
+      --bg-card-hover: #1E293B;
+      --border-color: #1F2937;
+      --border-hover: #334155;
+      --primary: #2563EB;
+      --primary-light: #3B82F6;
+      --cyan: #06B6D4;
+      --text-white: #FFFFFF;
+      --text-gray: #94A3B8;
+      --text-muted: #64748B;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    .glow-orb-1 {
+      position: absolute;
+      top: -150px;
+      left: 15%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(11, 15, 20, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-orb-2 {
+      position: absolute;
+      top: 400px;
+      right: 10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(11, 15, 20, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 20, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      gap: 0.75rem;
+    }
+
+    .brand-logo-img {
+      height: 38px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-white);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--cyan) 100%);
+      color: var(--text-white);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-white);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3rem;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #93C5FD;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-pill .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, #60A5FA 0%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--text-gray);
+      max-width: 760px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Live Status Banner */
+    .status-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto 4rem;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-gray);
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 6px #10B981;
+    }
+
+    .status-label {
+      font-weight: 600;
+      color: var(--text-white);
+    }
+
+    /* Tech Stack Grid */
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-gray);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .tech-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+    }
+
+    .tech-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tech-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .tech-desc {
+      font-size: 0.78rem;
+      color: var(--text-gray);
+    }
+
+    /* Architecture Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .feature-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.15);
+      color: #60A5FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .feature-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--text-gray);
+      line-height: 1.55;
+    }
+
+    /* Terminal Quick Start */
+    .terminal-section {
+      max-width: 800px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+    }
+
+    .terminal-box {
+      background: #000000;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .terminal-header {
+      background: #111827;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .term-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .term-red { background: #EF4444; }
+    .term-yellow { background: #F59E0B; }
+    .term-green { background: #10B981; }
+
+    .term-title {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-left: 0.5rem;
+      font-family: var(--font-mono);
+    }
+
+    .terminal-body {
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #E2E8F0;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+
+    .terminal-body .comment {
+      color: var(--text-muted);
+    }
+    .terminal-body .cmd {
+      color: #93C5FD;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: #070A0E;
+      border-top: 1px solid var(--border-color);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-gray);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 640px) {
+      .status-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="brand-link">
+        <img src="/brand/logo.svg" alt="Fast REST Logo" class="brand-logo-img" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="/docs">Swagger UI</a></li>
+        <li><a href="/api/v1/health">Health API</a></li>
+        <li><a href="/metrics">Prometheus</a></li>
+        <li><a href="https://github.com/soundteam/fast-rest-microservice-boilerplate" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <a href="/docs" class="btn btn-primary">API Reference →</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="badge-pill">
+        <span class="dot"></span>
+        <span>TypeScript 5.7+ • Fastify 5.2 • PostgreSQL 16 • Redis 7</span>
+      </div>
+      
+      <h1>
+        Build Fast &amp; Secure <br />
+        <span class="gradient-text">REST APIs &amp; Microservices</span>
+      </h1>
+      
+      <p class="lead">
+        A production-grade open-source backend starter featuring Argon2id auth, short-lived JWT access tokens with rotating refresh tokens, RBAC, Redis cache-aside, rate limiting, and OpenAPI 3.1 documentation.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/docs" class="btn btn-primary" style="padding: 0.75rem 1.6rem; font-size: 1rem;">
+          ⚡ Explore Swagger Docs
+        </a>
+        <a href="/api/v1/health" class="btn btn-secondary" style="padding: 0.75rem 1.6rem; font-size: 1rem;">
+          🏥 Check Health API
+        </a>
+        <a href="https://github.com/soundteam/fast-rest-microservice-boilerplate" target="_blank" class="btn btn-secondary" style="padding: 0.75rem 1.6rem; font-size: 1rem;">
+          ⭐ Star on GitHub
+        </a>
+      </div>
+
+      <!-- Live Status Banner -->
+      <div class="status-banner">
+        <div class="status-item">
+          <span class="status-indicator"></span>
+          <span>HTTP Engine: <strong class="status-label">Fastify 5.2 (Online)</strong></span>
+        </div>
+        <div class="status-item">
+          <span class="status-indicator"></span>
+          <span>Docs: <strong class="status-label">OpenAPI 3.1 / Swagger</strong></span>
+        </div>
+        <div class="status-item">
+          <span class="status-indicator"></span>
+          <span>Metrics: <strong class="status-label">Prometheus Ready</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Grid -->
+    <h2 class="section-title">Core Architecture Stack</h2>
+    <p class="section-subtitle">Battle-tested tools selected for performance, type safety, and maintainability</p>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">⚡</div>
+        <div class="tech-name">Fastify 5</div>
+        <div class="tech-desc">High throughput, async plugin architecture</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🐘</div>
+        <div class="tech-name">PostgreSQL 16</div>
+        <div class="tech-desc">ACID relational database storage</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">💎</div>
+        <div class="tech-name">Prisma 6</div>
+        <div class="tech-desc">Type-safe queries and migrations</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🔴</div>
+        <div class="tech-name">Redis 7</div>
+        <div class="tech-desc">Cache-aside and sliding rate limits</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🔒</div>
+        <div class="tech-name">JWT + Argon2</div>
+        <div class="tech-desc">Rotating tokens and memory-hard hash</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🐳</div>
+        <div class="tech-name">Docker</div>
+        <div class="tech-desc">Multi-stage non-root container</div>
+      </div>
+    </div>
+
+    <!-- Features Grid -->
+    <h2 class="section-title">Engineered for Production</h2>
+    <p class="section-subtitle">Real security controls and developer experience out of the box</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-badge">🔑</div>
+          <h3 class="feature-title">Token Rotation &amp; Reuse Detection</h3>
+        </div>
+        <p class="feature-desc">
+          Short-lived access tokens (15m) paired with single-use rotating refresh tokens (7d). Any attempted token reuse triggers immediate revocation of all user sessions.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-badge">🛡️</div>
+          <h3 class="feature-title">Decoupled Role-Based Access Control</h3>
+        </div>
+        <p class="feature-desc">
+          Granular permissions (<code>users.read</code>, <code>users.create</code>, <code>roles.update</code>, <code>audit.read</code>) managed independently from roles and enforced on the server.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-badge">⚡</div>
+          <h3 class="feature-title">Redis Cache with Fallback</h3>
+        </div>
+        <p class="feature-desc">
+          Cache-aside caching on high-frequency endpoints with automatic invalidation on updates. Degrades gracefully to direct DB queries if Redis is offline.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-badge">📊</div>
+          <h3 class="feature-title">Prometheus Observability</h3>
+        </div>
+        <p class="feature-desc">
+          Built-in <code>/metrics</code> endpoint capturing HTTP latency histograms, request counters by route and status code, and active connection gauges.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-badge">📜</div>
+          <h3 class="feature-title">Security Audit Logging</h3>
+        </div>
+        <p class="feature-desc">
+          Transactional audit log tracking all authentication events, role modifications, user provisioning, and API key lifecycle events.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-icon-badge">🔍</div>
+          <h3 class="feature-title">Zod Schema Validation</h3>
+        </div>
+        <p class="feature-desc">
+          Strongly-typed validation on headers, path parameters, query strings, and bodies with descriptive error envelopes.
+        </p>
+      </div>
+    </div>
+
+    <!-- Quickstart Code Box -->
+    <div class="terminal-section">
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <span class="term-dot term-red"></span>
+          <span class="term-dot term-yellow"></span>
+          <span class="term-dot term-green"></span>
+          <span class="term-title">Quick Start — Terminal</span>
+        </div>
+        <div class="terminal-body">
+          <span class="comment"># 1. Clone the repository</span><br />
+          <span class="cmd">git clone https://github.com/soundteam/fast-rest-microservice-boilerplate.git</span><br /><br />
+          <span class="comment"># 2. Install dependencies & configure env</span><br />
+          <span class="cmd">cd fast-rest-microservice-boilerplate &amp;&amp; npm install</span><br />
+          <span class="cmd">cp .env.example .env</span><br /><br />
+          <span class="comment"># 3. Start PostgreSQL &amp; Redis, then migrate &amp; seed</span><br />
+          <span class="cmd">docker compose up -d postgres redis</span><br />
+          <span class="cmd">npm run db:migrate &amp;&amp; npm run db:seed</span><br /><br />
+          <span class="comment"># 4. Start development server with hot reload</span><br />
+          <span class="cmd">npm run dev</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      Fast REST Microservice Boilerplate • Released under the <a href="https://opensource.org/licenses/MIT" target="_blank">MIT License</a> • Maintained by <a href="https://github.com/soundteam" target="_blank">SoundTeam</a>
+    </p>
+  </footer>
+</body>
+</html>

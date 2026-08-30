@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="mark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <filter id="mark-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2563EB" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Container -->
+  <rect x="5" y="5" width="90" height="90" rx="22" fill="#0B0F14" stroke="#1F2937" stroke-width="2" />
+  
+  <!-- Fast REST Geometric Icon -->
+  <g filter="url(#mark-glow)">
+    <path d="M32 30L68 50L32 70" stroke="url(#mark-grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M52 30L72 50L52 70" stroke="#06B6D4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9" />
+    <circle cx="32" cy="30" r="5" fill="#2563EB" />
+    <circle cx="32" cy="70" r="5" fill="#06B6D4" />
+    <circle cx="70" cy="50" r="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+  </g>
+</svg>

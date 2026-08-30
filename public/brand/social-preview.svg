@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F14" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0B0F14" />
+    </linearGradient>
+    <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="glow-card" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="24" flood-color="#2563EB" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg-grad)" />
+
+  <!-- Background Grid -->
+  <g stroke="#334155" stroke-opacity="0.15" stroke-width="1">
+    <path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200" />
+    <path d="M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630" />
+  </g>
+
+  <!-- Ambient Light Orbs -->
+  <circle cx="200" cy="180" r="220" fill="#2563EB" fill-opacity="0.12" filter="blur(60px)" />
+  <circle cx="1000" cy="450" r="260" fill="#06B6D4" fill-opacity="0.1" filter="blur(70px)" />
+
+  <!-- Main Card Container -->
+  <g transform="translate(100, 80)" filter="url(#glow-card)">
+    <rect width="1000" height="470" rx="24" fill="url(#card-grad)" stroke="#334155" stroke-width="1.5" />
+
+    <!-- Top Badge Row -->
+    <g transform="translate(60, 50)">
+      <rect width="140" height="32" rx="16" fill="#1E293B" stroke="#3B82F6" stroke-width="1" />
+      <circle cx="16" cy="16" r="4" fill="#06B6D4" />
+      <text x="28" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#93C5FD">
+        OPEN SOURCE
+      </text>
+
+      <rect x="155" y="0" width="90" height="32" rx="16" fill="#1E293B" stroke="#475569" stroke-width="1" />
+      <text x="175" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#94A3B8">
+        MIT License
+      </text>
+
+      <rect x="260" y="0" width="130" height="32" rx="16" fill="#1E293B" stroke="#475569" stroke-width="1" />
+      <text x="278" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#94A3B8">
+        TypeScript 5.7+
+      </text>
+    </g>
+
+    <!-- Main Title & Logo Mark -->
+    <g transform="translate(60, 110)">
+      <!-- Logo Mark Box -->
+      <g transform="translate(0, 0)">
+        <rect width="80" height="80" rx="20" fill="#0B0F14" stroke="#2563EB" stroke-width="2" />
+        <path d="M26 24L56 40L26 56" stroke="url(#brand-grad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M42 24L58 40L42 56" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="26" cy="24" r="4" fill="#2563EB" />
+        <circle cx="26" cy="56" r="4" fill="#06B6D4" />
+        <circle cx="56" cy="40" r="5" fill="#FFFFFF" />
+      </g>
+
+      <!-- Project Name Heading -->
+      <text x="105" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" fill="#FFFFFF" letter-spacing="-1">
+        Fast REST <tspan fill="url(#brand-grad)">Microservice</tspan>
+      </text>
+      <text x="105" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#64748B" letter-spacing="1">
+        BOILERPLATE
+      </text>
+    </g>
+
+    <!-- Tagline -->
+    <text x="60" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="400" fill="#CBD5E1">
+      A production-ready TypeScript foundation for secure, scalable REST APIs and microservices.
+    </text>
+
+    <!-- Tech Stack Pills Grid -->
+    <g transform="translate(60, 280)">
+      <!-- Fastify -->
+      <g transform="translate(0, 0)">
+        <rect width="130" height="42" rx="10" fill="#0B0F14" stroke="#1E293B" stroke-width="1.5" />
+        <text x="65" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">⚡ Fastify</text>
+      </g>
+      <!-- PostgreSQL -->
+      <g transform="translate(145, 0)">
+        <rect width="140" height="42" rx="10" fill="#0B0F14" stroke="#1E293B" stroke-width="1.5" />
+        <text x="70" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">🐘 PostgreSQL</text>
+      </g>
+      <!-- Prisma -->
+      <g transform="translate(300, 0)">
+        <rect width="130" height="42" rx="10" fill="#0B0F14" stroke="#1E293B" stroke-width="1.5" />
+        <text x="65" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">💎 Prisma</text>
+      </g>
+      <!-- Redis -->
+      <g transform="translate(445, 0)">
+        <rect width="120" height="42" rx="10" fill="#0B0F14" stroke="#1E293B" stroke-width="1.5" />
+        <text x="60" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">🔴 Redis</text>
+      </g>
+      <!-- JWT & RBAC -->
+      <g transform="translate(580, 0)">
+        <rect width="145" height="42" rx="10" fill="#0B0F14" stroke="#1E293B" stroke-width="1.5" />
+        <text x="72" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">🔒 JWT + RBAC</text>
+      </g>
+      <!-- Docker -->
+      <g transform="translate(740, 0)">
+        <rect width="135" height="42" rx="10" fill="#0B0F14" stroke="#1E293B" stroke-width="1.5" />
+        <text x="67" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#E2E8F0" text-anchor="middle">🐳 Docker</text>
+      </g>
+    </g>
+
+    <!-- Bottom Features Highlights -->
+    <g transform="translate(60, 360)">
+      <text x="0" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#64748B">
+        ✓ OpenAPI 3.1 &amp; Swagger   ✓ Argon2id Auth   ✓ Redis Rate Limiting   ✓ Prometheus Metrics   ✓ Vitest Suite
+      </text>
+    </g>
+  </g>
+</svg>
