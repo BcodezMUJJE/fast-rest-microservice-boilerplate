@@ -15,7 +15,7 @@ This guide walks through cloning, configuring, running, and testing the Fast RES
 ## 1. Installation
 
 ```bash
-git clone https://github.com/soundteam/fast-rest-microservice-boilerplate.git
+git clone https://github.com/BcodezMUJJE/fast-rest-microservice-boilerplate.git
 cd fast-rest-microservice-boilerplate
 npm install
 ```

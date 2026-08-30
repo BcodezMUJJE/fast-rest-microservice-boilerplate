@@ -109,7 +109,7 @@ graph TD
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/soundteam/fast-rest-microservice-boilerplate.git
+git clone https://github.com/BcodezMUJJE/fast-rest-microservice-boilerplate.git
 cd fast-rest-microservice-boilerplate
 ```
 
